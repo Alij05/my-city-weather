@@ -1,0 +1,160 @@
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Define the main page layout and typography */
+body {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #eef5ff, #f8fbff);
+    color: #263445;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Center the application content */
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Style the application header */
+.header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* Style the main title */
+.title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #174a83;
+    margin-bottom: 15px;
+}
+
+/* Style the subtitle */
+.subtitle {
+    font-size: 16px;
+    color: #718096;
+    line-height: 1.8;
+}
+
+/* Style the search section */
+.search-section {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Create the search input and button layout */
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(30, 80, 130, 0.08);
+    border: 1px solid #e3ecf7;
+}
+
+/* Style the city input */
+.city-input {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding: 0 15px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #263445;
+    background: transparent;
+}
+
+/* Style the input placeholder */
+.city-input::placeholder {
+    color: #a0aec0;
+}
+
+/* Add focus indication to the search input */
+.input-group:focus-within {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.12);
+}
+
+/* Style the search button */
+.search-button {
+    height: 50px;
+    min-width: 110px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 12px;
+    background-color: #2878c7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Change button appearance on hover */
+.search-button:hover {
+    background-color: #185fa5;
+}
+
+/* Show a visual indication when the button is focused */
+.search-button:focus-visible {
+    outline: 3px solid #90cdf4;
+    outline-offset: 3px;
+}
+
+/* Define the message area */
+.message {
+    min-height: 35px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d64545;
+}
+
+/* Responsive styles for screens smaller than 600px */
+@media (max-width: 600px) {
+
+    body {
+        padding: 30px 15px;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .header {
+        margin-bottom: 35px;
+    }
+
+    .input-group {
+        gap: 8px;
+        padding: 7px;
+    }
+
+    .city-input {
+        font-size: 13px;
+        padding: 0 8px;
+    }
+
+    .search-button {
+        min-width: 85px;
+        padding: 0 15px;
+        font-size: 13px;
+    }
+}
