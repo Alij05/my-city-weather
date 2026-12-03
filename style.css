@@ -385,3 +385,166 @@ body {
         padding: 13px 20px;
     }
 }
+
+/* Define the seven-day forecast section */
+.forecast-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+/* Style the forecast section heading */
+.forecast-title {
+    font-size: 21px;
+    color: #174a83;
+    margin-bottom: 20px;
+}
+
+/* Arrange forecast cards in a responsive grid */
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Style individual forecast cards */
+.forecast-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 24px 64px auto auto;
+    justify-items: center;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px 8px;
+    background: #ffffff;
+    border: 1px solid #e3ecf7;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(30, 80, 130, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Add hover effect to forecast cards */
+.forecast-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(30, 80, 130, 0.1);
+}
+
+/* Keep the icon wrapper centered */
+.forecast-card>div:has(.forecast-icon) {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Style forecast day name */
+.forecast-day {
+    font-size: 13px;
+    font-weight: bold;
+    color: #174a83;
+    white-space: nowrap;
+}
+
+/* Define weather SVG icon dimensions */
+.forecast-icon {
+    width: 48px;
+    height: 48px;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Arrange forecast temperatures */
+.forecast-temperatures {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Style maximum temperature */
+.forecast-max {
+    font-size: 15px;
+    font-weight: bold;
+    color: #263445;
+}
+
+/* Style minimum temperature */
+.forecast-min {
+    font-size: 13px;
+    color: #718096;
+}
+
+/* Style precipitation probability */
+.forecast-precipitation {
+    font-size: 12px;
+    color: #2878c7;
+    white-space: nowrap;
+}
+
+/* Responsive forecast layout for mobile devices */
+@media (max-width: 600px) {
+
+    .forecast-section {
+        margin-top: 30px;
+    }
+
+    .forecast-title {
+        font-size: 18px;
+    }
+
+    .forecast-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Align forecast content in fixed columns on mobile */
+    .forecast-card {
+        grid-template-columns: 70px 64px 1fr 110px;
+        grid-template-rows: 64px;
+        justify-items: center;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    /* Keep mobile forecast icons in a consistent column */
+    .forecast-card>div:has(.forecast-icon) {
+        width: 64px;
+        height: 64px;
+    }
+
+    .forecast-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .forecast-temperatures {
+        flex-direction: row;
+        gap: 12px;
+    }
+}
+
+/* Define current weather SVG icon dimensions */
+.current-weather-icon {
+    width: 75px;
+    height: 75px;
+    color: #ffffff;
+}
+
+/* Keep forecast icons visually consistent */
+.forecast-icon {
+    color: #2878c7;
+}
+
+/* Improve forecast precipitation readability */
+.forecast-precipitation {
+    text-align: center;
+    font-size: 11px;
+}
+
+/* Set consistent dimensions for weather detail SVG icons */
+.detail-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}

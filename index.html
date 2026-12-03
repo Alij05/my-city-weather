@@ -80,7 +80,13 @@
                 <div class="weather-details">
 
                     <div class="weather-detail">
-                        <span class="detail-icon">🌡️</span>
+                        <span class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3a2 2 0 0 0-2 2v9.2a4 4 0 1 0 4 0V5a2 2 0 0 0-2-2Z" />
+                                <path d="M12 9v8" />
+                            </svg>
+                        </span>
                         <div>
                             <p class="detail-label">دمای احساسی</p>
                             <p id="apparent-temperature" class="detail-value">--°</p>
@@ -88,7 +94,13 @@
                     </div>
 
                     <div class="weather-detail">
-                        <span class="detail-icon">💧</span>
+                        <span class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z" />
+                                <path d="M9 16a3 3 0 0 0 3 3" />
+                            </svg>
+                        </span>
                         <div>
                             <p class="detail-label">رطوبت</p>
                             <p id="humidity" class="detail-value">--%</p>
@@ -96,7 +108,14 @@
                     </div>
 
                     <div class="weather-detail">
-                        <span class="detail-icon">💨</span>
+                        <span class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 8h12a3 3 0 1 0-3-3" />
+                                <path d="M2 12h17a2 2 0 1 1-2 2" />
+                                <path d="M4 16h7a3 3 0 1 1-3 3" />
+                            </svg>
+                        </span>
                         <div>
                             <p class="detail-label">سرعت باد</p>
                             <p id="wind-speed" class="detail-value">--</p>
@@ -108,6 +127,15 @@
                 <p id="weather-time" class="weather-time"></p>
 
             </div>
+
+        </section>
+
+        <!-- Seven-day weather forecast -->
+        <section id="forecast-section" class="forecast-section hidden">
+
+            <h2 class="forecast-title">پیش‌بینی هفت روز آینده</h2>
+
+            <div id="forecast-list" class="forecast-list"></div>
 
         </section>
 

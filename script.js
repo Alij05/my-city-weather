@@ -12,37 +12,147 @@ const currentWeather = document.getElementById("current-weather");
 // Store the selected city
 let selectedCity = null;
 
-// Weather code mapping
+
+// Map WMO weather codes to Persian descriptions and SVG icon types
 const weatherConditions = {
-    0: { description: "صاف", icon: "☀️" },
-    1: { description: "کمی ابری", icon: "🌤️" },
-    2: { description: "کمی ابری", icon: "⛅" },
-    3: { description: "ابری", icon: "☁️" },
-    45: { description: "مه", icon: "🌫️" },
-    48: { description: "مه", icon: "🌫️" },
-    51: { description: "نم نم باران", icon: "🌦️" },
-    53: { description: "نم نم باران", icon: "🌦️" },
-    55: { description: "نم نم باران", icon: "🌧️" },
-    56: { description: "نم نم باران", icon: "🌧️" },
-    57: { description: "نم نم باران", icon: "🌧️" },
-    61: { description: "باران", icon: "🌧️" },
-    63: { description: "باران", icon: "🌧️" },
-    65: { description: "باران", icon: "🌧️" },
-    66: { description: "باران", icon: "🌧️" },
-    67: { description: "باران", icon: "🌧️" },
-    71: { description: "برف", icon: "🌨️" },
-    73: { description: "برف", icon: "❄️" },
-    75: { description: "برف", icon: "❄️" },
-    77: { description: "برف", icon: "❄️" },
-    80: { description: "رگبار باران", icon: "🌦️" },
-    81: { description: "رگبار باران", icon: "🌧️" },
-    82: { description: "رگبار باران", icon: "⛈️" },
-    85: { description: "رگبار برف", icon: "🌨️" },
-    86: { description: "رگبار برف", icon: "🌨️" },
-    95: { description: "رعد و برق", icon: "⛈️" },
-    96: { description: "رعد و برق", icon: "⛈️" },
-    99: { description: "رعد و برق", icon: "⛈️" }
+    0: { description: "صاف", icon: "sun" },
+    1: { description: "کمی ابری", icon: "partly-cloudy" },
+    2: { description: "کمی ابری", icon: "partly-cloudy" },
+    3: { description: "ابری", icon: "cloud" },
+    45: { description: "مه", icon: "fog" },
+    48: { description: "مه", icon: "fog" },
+    51: { description: "نم نم باران", icon: "drizzle" },
+    53: { description: "نم نم باران", icon: "drizzle" },
+    55: { description: "نم نم باران", icon: "drizzle" },
+    56: { description: "نم نم باران", icon: "drizzle" },
+    57: { description: "نم نم باران", icon: "drizzle" },
+    61: { description: "باران", icon: "rain" },
+    63: { description: "باران", icon: "rain" },
+    65: { description: "باران", icon: "rain" },
+    66: { description: "باران", icon: "rain" },
+    67: { description: "باران", icon: "rain" },
+    71: { description: "برف", icon: "snow" },
+    73: { description: "برف", icon: "snow" },
+    75: { description: "برف", icon: "snow" },
+    77: { description: "برف", icon: "snow" },
+    80: { description: "رگبار باران", icon: "showers" },
+    81: { description: "رگبار باران", icon: "showers" },
+    82: { description: "رگبار باران", icon: "showers" },
+    85: { description: "رگبار برف", icon: "snow-showers" },
+    86: { description: "رگبار برف", icon: "snow-showers" },
+    95: { description: "رعد و برق", icon: "thunderstorm" },
+    96: { description: "رعد و برق", icon: "thunderstorm" },
+    99: { description: "رعد و برق", icon: "thunderstorm" }
 };
+
+// Generate consistent SVG weather icons
+function getWeatherIcon(type, className = "") {
+    const icons = {
+        sun: `
+            <circle cx="32" cy="32" r="11"/>
+            <path d="M32 5V12 M32 52V59 M5 32H12 M52 32H59
+            M12.9 12.9L18 18 M46 46L51.1 51.1
+            M51.1 12.9L46 18 M18 46L12.9 51.1"/>
+        `,
+
+        "partly-cloudy": `
+            <circle cx="43" cy="19" r="9"/>
+            <path d="M43 3V7 M43 31V35 M27 19H31
+            M55 19H59 M32 8L35 11 M51 27L54 30"/>
+            <path d="M15 49H47C54 49 58 45 58 39
+            C58 33 53 29 47 29C44 20 34 17 27 23
+            C21 24 18 29 18 34C10 34 7 39 7 43
+            C7 47 10 49 15 49Z"/>
+        `,
+
+        cloud: `
+            <path d="M15 49H47C54 49 58 45 58 39
+            C58 33 53 29 47 29C44 20 34 17 27 23
+            C21 24 18 29 18 34C10 34 7 39 7 43
+            C7 47 10 49 15 49Z"/>
+        `,
+
+        fog: `
+            <path d="M15 35H47C54 35 58 31 58 25
+            C58 19 53 15 47 15C44 6 34 3 27 9
+            C21 10 18 15 18 20C10 20 7 25 7 29
+            C7 33 10 35 15 35Z"/>
+            <path d="M9 43H55 M15 51H49"/>
+        `,
+
+        drizzle: `
+            <path d="M15 36H47C54 36 58 32 58 26
+            C58 20 53 16 47 16C44 7 34 4 27 10
+            C21 11 18 16 18 21C10 21 7 26 7 30
+            C7 34 10 36 15 36Z"/>
+            <path d="M23 43L20 49 M35 43L32 49 M47 43L44 49"/>
+        `,
+
+        rain: `
+            <path d="M15 34H47C54 34 58 30 58 24
+            C58 18 53 14 47 14C44 5 34 2 27 8
+            C21 9 18 14 18 19C10 19 7 24 7 28
+            C7 32 10 34 15 34Z"/>
+            <path d="M21 42L16 51 M34 42L29 51 M47 42L42 51"/>
+        `,
+
+        snow: `
+            <path d="M15 33H47C54 33 58 29 58 23
+            C58 17 53 13 47 13C44 4 34 1 27 7
+            C21 8 18 13 18 18C10 18 7 23 7 27
+            C7 31 10 33 15 33Z"/>
+            <path d="M19 43V53 M14 48H24 M15 44L23 52 M23 44L15 52
+            M43 43V53 M38 48H48 M39 44L47 52 M47 44L39 52"/>
+        `,
+
+        showers: `
+            <path d="M15 34H47C54 34 58 30 58 24
+            C58 18 53 14 47 14C44 5 34 2 27 8
+            C21 9 18 14 18 19C10 19 7 24 7 28
+            C7 32 10 34 15 34Z"/>
+            <path d="M21 42L16 51 M34 42L29 51 M47 42L42 51"/>
+        `,
+
+        "snow-showers": `
+            <path d="M15 34H47C54 34 58 30 58 24
+            C58 18 53 14 47 14C44 5 34 2 27 8
+            C21 9 18 14 18 19C10 19 7 24 7 28
+            C7 32 10 34 15 34Z"/>
+            <path d="M22 43V53 M17 48H27 M18 44L26 52 M26 44L18 52
+            M43 43V53 M38 48H48 M39 44L47 52 M47 44L39 52"/>
+        `,
+
+        thunderstorm: `
+            <path d="M15 33H47C54 33 58 29 58 23
+            C58 17 53 13 47 13C44 4 34 1 27 7
+            C21 8 18 13 18 18C10 18 7 23 7 27
+            C7 31 10 33 15 33Z"/>
+            <path d="M34 36L25 48H33L29 59L43 44H35L40 36"/>
+        `,
+
+        unknown: `
+            <circle cx="32" cy="32" r="22"/>
+            <path d="M25 25C25 16 40 16 40 25
+            C40 31 32 32 32 39 M32 46V47"/>
+        `
+    };
+
+    return `
+        <svg
+            class="${className}"
+            viewBox="0 0 64 64"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+        >
+            ${icons[type] || icons.unknown}
+        </svg>
+    `;
+}
 
 // Search for cities using Open-Meteo Geocoding API
 async function searchCity(cityName) {
@@ -139,7 +249,7 @@ async function selectCity(city) {
 // Fetch current weather data from Open-Meteo
 async function fetchWeather(city) {
     // Build the forecast API URL using city coordinates
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&timezone=auto`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
 
     try {
         setLoading(true);
@@ -198,8 +308,8 @@ function displayCurrentWeather(city, data) {
     document.getElementById("weather-description").textContent =
         condition.description;
 
-    document.getElementById("weather-icon").textContent =
-        condition.icon;
+    document.getElementById("weather-icon").innerHTML =
+        getWeatherIcon(condition.icon, "current-weather-icon");
 
     // Apply day or night class
     currentWeather.classList.remove("day", "night");
@@ -213,6 +323,68 @@ function displayCurrentWeather(city, data) {
 
     // Show weather card
     weatherSection.classList.remove("hidden");
+
+    // Display seven-day forecast
+    displayForecast(data.daily);
+}
+
+// Display seven-day weather forecast
+function displayForecast(daily) {
+
+    const forecastList = document.getElementById("forecast-list");
+    const forecastSection = document.getElementById("forecast-section");
+
+    forecastList.innerHTML = "";
+
+    daily.time.forEach((date, index) => {
+
+        const condition = weatherConditions[daily.weather_code[index]] || {
+            description: "نامشخص",
+            icon: "unknown"
+        };
+
+        // Format the day name in Persian
+        const dayName = index === 0
+            ? "امروز"
+            : new Date(`${date}T12:00:00`).toLocaleDateString(
+                "fa-IR",
+                { weekday: "long" }
+            );
+
+        const card = document.createElement("article");
+        card.className = "forecast-card";
+
+        const day = document.createElement("span");
+        day.className = "forecast-day";
+        day.textContent = dayName;
+
+        const icon = document.createElement("div");
+        icon.innerHTML = getWeatherIcon(condition.icon, "forecast-icon");
+
+        const temperatures = document.createElement("div");
+        temperatures.className = "forecast-temperatures";
+
+        const maxTemp = document.createElement("span");
+        maxTemp.className = "forecast-max";
+        maxTemp.textContent = `${daily.temperature_2m_max[index]}°`;
+
+        const minTemp = document.createElement("span");
+        minTemp.className = "forecast-min";
+        minTemp.textContent = `${daily.temperature_2m_min[index]}°`;
+
+        const precipitation = document.createElement("span");
+        precipitation.className = "forecast-precipitation";
+        precipitation.textContent =
+            `احتمال بارش: ${daily.precipitation_probability_max[index] ?? "--"}٪`;
+
+        temperatures.append(maxTemp, minTemp);
+
+        card.append(day, icon, temperatures, precipitation);
+
+        forecastList.appendChild(card);
+    });
+
+    forecastSection.classList.remove("hidden");
 }
 
 // Display application messages
