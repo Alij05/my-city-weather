@@ -107,10 +107,10 @@ body {
     background-color: #185fa5;
 }
 
-/* Show a visual indication when the button is focused */
-.search-button:focus-visible {
-    outline: 3px solid #90cdf4;
-    outline-offset: 3px;
+/* Style the disabled search button */
+.search-button:disabled {
+    background-color: #a0aec0;
+    cursor: not-allowed;
 }
 
 /* Define the message area */
@@ -121,6 +121,82 @@ body {
     font-size: 14px;
     line-height: 1.8;
     color: #d64545;
+}
+
+/* Hide elements when necessary */
+.hidden {
+    display: none !important;
+}
+
+/* Style the city results section */
+.city-results {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto 0;
+}
+
+/* Style the results heading */
+.results-title {
+    font-size: 18px;
+    color: #174a83;
+    margin-bottom: 15px;
+}
+
+/* Arrange city result cards vertically */
+.city-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Style each city result card */
+.city-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 18px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e3ecf7;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: right;
+    font-family: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Add hover effect to city cards */
+.city-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30, 80, 130, 0.1);
+    border-color: #90cdf4;
+}
+
+/* Style city information */
+.city-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Style city name */
+.city-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #174a83;
+}
+
+/* Style administrative region and country */
+.city-location {
+    font-size: 13px;
+    color: #718096;
+}
+
+/* Style the selection icon */
+.city-arrow {
+    color: #2878c7;
+    font-size: 22px;
 }
 
 /* Responsive styles for screens smaller than 600px */
@@ -156,5 +232,17 @@ body {
         min-width: 85px;
         padding: 0 15px;
         font-size: 13px;
+    }
+
+    .city-card {
+        padding: 15px;
+    }
+
+    .city-name {
+        font-size: 14px;
+    }
+
+    .city-location {
+        font-size: 12px;
     }
 }

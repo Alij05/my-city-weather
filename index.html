@@ -7,19 +7,14 @@
 
     <title>هوای شهر من</title>
 
-    <!-- Main stylesheet -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Main JavaScript file -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Main application container -->
     <main class="container">
 
-        <!-- Application header -->
         <header class="header">
             <h1 class="title">هوای شهر من</h1>
             <p class="subtitle">
@@ -27,7 +22,6 @@
             </p>
         </header>
 
-        <!-- City search section -->
         <section class="search-section">
 
             <form id="search-form" class="search-form">
@@ -36,17 +30,27 @@
                     <input type="text" id="city-input" class="city-input" placeholder="نام شهر را وارد کنید..."
                         autocomplete="off" aria-label="نام شهر">
 
-                    <button type="submit" class="search-button">
+                    <button type="submit" id="search-button" class="search-button">
                         جستجو
                     </button>
                 </div>
 
             </form>
 
-            <!-- Application messages -->
             <div id="message" class="message" role="status" aria-live="polite"></div>
 
         </section>
+
+        <!-- City search results -->
+        <section id="city-results" class="city-results hidden">
+
+            <h2 class="results-title">شهر موردنظر را انتخاب کنید</h2>
+
+            <div id="city-list" class="city-list"></div>
+
+        </section>
+
+        <!-- Weather content will be added in the next stages -->
 
     </main>
 
