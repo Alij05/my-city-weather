@@ -246,28 +246,36 @@ async function selectCity(city) {
     await fetchWeather(city);
 }
 
-// Fetch current weather data from Open-Meteo
+// Fetch current weather and seven-day forecast for the selected city
 async function fetchWeather(city) {
-    // Build the forecast API URL using city coordinates
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
+    setLoading(true);
+    clearMessage();
 
     try {
-        setLoading(true);
-        clearMessage();
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
 
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error("Weather request failed");
+            throw new Error("weather-api-error");
         }
 
         const data = await response.json();
 
+        if (!data.current || !data.daily || !data.daily.time) {
+            throw new Error("invalid-weather-data");
+        }
+
         displayCurrentWeather(city, data);
 
     } catch (error) {
-        showMessage("دریافت اطلاعات آب‌وهوا با مشکل مواجه شد.");
-        console.error(error);
+        console.error("Weather request failed:", error);
+
+        if (error.message === "invalid-weather-data") {
+            showMessage("اطلاعات آب‌وهوا دریافت‌شده معتبر نیست.");
+        } else {
+            showMessage("دریافت اطلاعات آب‌وهوا ناموفق بود. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.");
+        }
 
     } finally {
         setLoading(false);
@@ -387,18 +395,24 @@ function displayForecast(daily) {
     forecastSection.classList.remove("hidden");
 }
 
-// Display application messages
-function showMessage(text, type = "error") {
-    message.textContent = text;
+// Display an application feedback message
+function showMessage(message, type = "error") {
+    const messageElement = document.getElementById("message");
 
-    message.style.color = type === "success"
-        ? "#16834a"
-        : "#d64545";
+    messageElement.textContent = message;
+    messageElement.classList.remove("hidden");
+
+    messageElement.classList.toggle("message-error", type === "error");
+    messageElement.classList.toggle("message-success", type === "success");
 }
 
-// Clear application messages
+// Clear the application feedback message
 function clearMessage() {
-    message.textContent = "";
+    const messageElement = document.getElementById("message");
+
+    messageElement.textContent = "";
+    messageElement.classList.add("hidden");
+    messageElement.classList.remove("message-error", "message-success");
 }
 
 // Hide city results
@@ -408,9 +422,12 @@ function hideCityResults() {
 }
 
 // Manage loading state
+// Toggle the search button loading state
 function setLoading(isLoading) {
-    searchButton.disabled = isLoading;
-    searchButton.textContent = isLoading ? "در حال دریافت..." : "جستجو";
+    const button = document.getElementById("search-button");
+
+    button.disabled = isLoading;
+    button.textContent = isLoading ? "در حال دریافت..." : "جستجو";
 }
 
 // Handle search form submission

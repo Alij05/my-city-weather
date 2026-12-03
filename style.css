@@ -548,3 +548,33 @@ body {
     height: 24px;
     display: block;
 }
+
+/* Style application feedback messages */
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #b42318;
+    text-align: center;
+}
+
+/* Hide elements when they are not needed */
+.hidden {
+    display: none !important;
+}
+
+/* Show a clear loading state on the search button */
+#search-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Style error feedback messages */
+.message-error {
+    color: #b42318;
+}
+
+/* Style success feedback messages */
+.message-success {
+    color: #16803c;
+}
