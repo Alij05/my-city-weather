@@ -10,8 +10,10 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     background: linear-gradient(135deg, #eef5ff, #f8fbff);
     color: #263445;
+    width: 100%;
     min-height: 100vh;
     padding: 40px 20px;
+    overflow-x: hidden;
 }
 
 /* Center the application content */
@@ -113,14 +115,20 @@ body {
     cursor: not-allowed;
 }
 
-/* Define the message area */
+/* Style application feedback messages */
 .message {
-    min-height: 35px;
-    margin-top: 15px;
-    text-align: center;
-    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 13px;
     line-height: 1.8;
-    color: #d64545;
+    text-align: right;
+    animation: message-appear 0.25s ease;
 }
 
 /* Hide elements when necessary */
@@ -572,11 +580,36 @@ body {
 /* Style error feedback messages */
 .message-error {
     color: #b42318;
+    background: #fff1f0;
+    border-color: #fecdca;
 }
 
 /* Style success feedback messages */
 .message-success {
-    color: #16803c;
+    color: #16703b;
+    background: #ecfdf3;
+    border-color: #abefc6;
+}
+
+/* Animate feedback message appearance */
+@keyframes message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adjust feedback messages on mobile */
+@media (max-width: 600px) {
+    .message {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
 }
 
 /* Arrange temperature unit buttons */
@@ -658,5 +691,71 @@ body {
 
     .recent-city-button {
         padding: 8px 13px;
+    }
+}
+
+/* Fix layout issues on narrow mobile screens */
+@media (max-width: 400px) {
+    .container {
+        width: calc(100% - 20px);
+    }
+
+    .weather-card {
+        padding: 18px 12px;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .weather-detail {
+        min-width: 0;
+    }
+
+    .forecast-card {
+        grid-template-columns: 45px 48px minmax(0, 1fr) 85px;
+        gap: 4px;
+        padding: 10px 6px;
+    }
+
+    .forecast-day {
+        font-size: 10px;
+    }
+
+    .forecast-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .forecast-temperatures {
+        gap: 5px;
+    }
+
+    .forecast-max {
+        font-size: 13px;
+    }
+
+    .forecast-min {
+        font-size: 12px;
+    }
+
+    .forecast-precipitation {
+        font-size: 9px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .unit-selector {
+        gap: 5px;
+    }
+
+    .unit-button {
+        padding: 6px 11px;
+    }
+
+    .recent-city-button {
+        padding: 7px 10px;
+        font-size: 12px;
     }
 }
