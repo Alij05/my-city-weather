@@ -16,7 +16,7 @@ let selectedCity = null;
 const CACHE_DURATION = 30 * 60 * 1000;
 const WEATHER_CACHE_KEY = "weatherCache";
 
-// Retrieve valid cached weather data for a city
+// Retrieve cached weather data, including expired data
 function getCachedWeather(city) {
     const cache = JSON.parse(
         localStorage.getItem(WEATHER_CACHE_KEY) || "{}"
@@ -29,15 +29,10 @@ function getCachedWeather(city) {
         return null;
     }
 
-    const isExpired = Date.now() - cachedItem.timestamp > CACHE_DURATION;
-
-    if (isExpired) {
-        delete cache[cityKey];
-        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
-        return null;
-    }
-
-    return cachedItem.data;
+    return {
+        data: cachedItem.data,
+        isExpired: Date.now() - cachedItem.timestamp > CACHE_DURATION
+    };
 }
 
 // Save weather data in local storage
@@ -290,18 +285,17 @@ async function selectCity(city) {
     await fetchWeather(city);
 }
 
-// Fetch weather data using local cache when available
+// Fetch weather data and use stale cache if the network fails
 async function fetchWeather(city) {
     setLoading(true);
     clearMessage();
 
-    try {
-        // Check for cached weather data
-        const cachedData = getCachedWeather(city);
+    const cachedData = getCachedWeather(city);
 
-        if (cachedData) {
-            displayCurrentWeather(city, cachedData);
-            console.log(`"${city.name}" Data Read From Localsotrage Cache`)
+    try {
+        // Use fresh cached data when available
+        if (cachedData && !cachedData.isExpired) {
+            displayCurrentWeather(city, cachedData.data);
             return;
         }
 
@@ -319,15 +313,17 @@ async function fetchWeather(city) {
             throw new Error("invalid-weather-data");
         }
 
-        // Save fresh weather data
         saveCachedWeather(city, data);
-
         displayCurrentWeather(city, data);
 
     } catch (error) {
         console.error("Weather request failed:", error);
 
-        if (error.message === "invalid-weather-data") {
+        // Display expired cached data when the request fails
+        if (cachedData) {
+            displayCurrentWeather(city, cachedData.data);
+            showMessage("اتصال به سرور برقرار نشد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود.", "success");
+        } else if (error.message === "invalid-weather-data") {
             showMessage("اطلاعات آب‌وهوا دریافت‌شده معتبر نیست.");
         } else {
             showMessage("دریافت اطلاعات آب‌وهوا ناموفق بود. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.");
