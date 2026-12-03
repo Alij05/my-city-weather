@@ -12,6 +12,50 @@ const currentWeather = document.getElementById("current-weather");
 // Store the selected city
 let selectedCity = null;
 
+// Define weather cache settings
+const CACHE_DURATION = 30 * 60 * 1000;
+const WEATHER_CACHE_KEY = "weatherCache";
+
+// Retrieve valid cached weather data for a city
+function getCachedWeather(city) {
+    const cache = JSON.parse(
+        localStorage.getItem(WEATHER_CACHE_KEY) || "{}"
+    );
+
+    const cityKey = `${city.latitude},${city.longitude}`;
+    const cachedItem = cache[cityKey];
+
+    if (!cachedItem) {
+        return null;
+    }
+
+    const isExpired = Date.now() - cachedItem.timestamp > CACHE_DURATION;
+
+    if (isExpired) {
+        delete cache[cityKey];
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
+        return null;
+    }
+
+    return cachedItem.data;
+}
+
+// Save weather data in local storage
+function saveCachedWeather(city, data) {
+    const cache = JSON.parse(
+        localStorage.getItem(WEATHER_CACHE_KEY) || "{}"
+    );
+
+    const cityKey = `${city.latitude},${city.longitude}`;
+
+    cache[cityKey] = {
+        timestamp: Date.now(),
+        data: data
+    };
+
+    localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
+}
+
 
 // Map WMO weather codes to Persian descriptions and SVG icon types
 const weatherConditions = {
@@ -246,12 +290,21 @@ async function selectCity(city) {
     await fetchWeather(city);
 }
 
-// Fetch current weather and seven-day forecast for the selected city
+// Fetch weather data using local cache when available
 async function fetchWeather(city) {
     setLoading(true);
     clearMessage();
 
     try {
+        // Check for cached weather data
+        const cachedData = getCachedWeather(city);
+
+        if (cachedData) {
+            displayCurrentWeather(city, cachedData);
+            console.log(`"${city.name}" Data Read From Localsotrage Cache`)
+            return;
+        }
+
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
 
         const response = await fetch(url);
@@ -265,6 +318,9 @@ async function fetchWeather(city) {
         if (!data.current || !data.daily || !data.daily.time) {
             throw new Error("invalid-weather-data");
         }
+
+        // Save fresh weather data
+        saveCachedWeather(city, data);
 
         displayCurrentWeather(city, data);
 
