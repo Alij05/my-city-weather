@@ -578,3 +578,35 @@ body {
 .message-success {
     color: #16803c;
 }
+
+/* Arrange temperature unit buttons */
+.unit-selector {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+/* Style temperature unit buttons */
+.unit-button {
+    padding: 7px 14px;
+    border: 1px solid #d5e2f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #174a83;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Highlight the selected temperature unit */
+.unit-button.active {
+    background: #2878c7;
+    border-color: #2878c7;
+    color: #ffffff;
+}
+
+/* Add hover feedback to unit buttons */
+.unit-button:hover {
+    border-color: #2878c7;
+}

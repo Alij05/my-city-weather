@@ -16,6 +16,41 @@ let selectedCity = null;
 const CACHE_DURATION = 30 * 60 * 1000;
 const WEATHER_CACHE_KEY = "weatherCache";
 
+// Load the saved temperature unit
+let temperatureUnit = localStorage.getItem("temperatureUnit") || "celsius";
+
+// Map WMO weather codes to Persian descriptions and SVG icon types
+const weatherConditions = {
+    0: { description: "صاف", icon: "sun" },
+    1: { description: "کمی ابری", icon: "partly-cloudy" },
+    2: { description: "کمی ابری", icon: "partly-cloudy" },
+    3: { description: "ابری", icon: "cloud" },
+    45: { description: "مه", icon: "fog" },
+    48: { description: "مه", icon: "fog" },
+    51: { description: "نم نم باران", icon: "drizzle" },
+    53: { description: "نم نم باران", icon: "drizzle" },
+    55: { description: "نم نم باران", icon: "drizzle" },
+    56: { description: "نم نم باران", icon: "drizzle" },
+    57: { description: "نم نم باران", icon: "drizzle" },
+    61: { description: "باران", icon: "rain" },
+    63: { description: "باران", icon: "rain" },
+    65: { description: "باران", icon: "rain" },
+    66: { description: "باران", icon: "rain" },
+    67: { description: "باران", icon: "rain" },
+    71: { description: "برف", icon: "snow" },
+    73: { description: "برف", icon: "snow" },
+    75: { description: "برف", icon: "snow" },
+    77: { description: "برف", icon: "snow" },
+    80: { description: "رگبار باران", icon: "showers" },
+    81: { description: "رگبار باران", icon: "showers" },
+    82: { description: "رگبار باران", icon: "showers" },
+    85: { description: "رگبار برف", icon: "snow-showers" },
+    86: { description: "رگبار برف", icon: "snow-showers" },
+    95: { description: "رعد و برق", icon: "thunderstorm" },
+    96: { description: "رعد و برق", icon: "thunderstorm" },
+    99: { description: "رعد و برق", icon: "thunderstorm" }
+};
+
 // Retrieve cached weather data, including expired data
 function getCachedWeather(city) {
     const cache = JSON.parse(
@@ -51,38 +86,19 @@ function saveCachedWeather(city, data) {
     localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
 }
 
+// Convert Celsius temperature to the selected unit
+function convertTemperature(value) {
+    if (temperatureUnit === "fahrenheit") {
+        return (value * 9 / 5) + 32;
+    }
 
-// Map WMO weather codes to Persian descriptions and SVG icon types
-const weatherConditions = {
-    0: { description: "صاف", icon: "sun" },
-    1: { description: "کمی ابری", icon: "partly-cloudy" },
-    2: { description: "کمی ابری", icon: "partly-cloudy" },
-    3: { description: "ابری", icon: "cloud" },
-    45: { description: "مه", icon: "fog" },
-    48: { description: "مه", icon: "fog" },
-    51: { description: "نم نم باران", icon: "drizzle" },
-    53: { description: "نم نم باران", icon: "drizzle" },
-    55: { description: "نم نم باران", icon: "drizzle" },
-    56: { description: "نم نم باران", icon: "drizzle" },
-    57: { description: "نم نم باران", icon: "drizzle" },
-    61: { description: "باران", icon: "rain" },
-    63: { description: "باران", icon: "rain" },
-    65: { description: "باران", icon: "rain" },
-    66: { description: "باران", icon: "rain" },
-    67: { description: "باران", icon: "rain" },
-    71: { description: "برف", icon: "snow" },
-    73: { description: "برف", icon: "snow" },
-    75: { description: "برف", icon: "snow" },
-    77: { description: "برف", icon: "snow" },
-    80: { description: "رگبار باران", icon: "showers" },
-    81: { description: "رگبار باران", icon: "showers" },
-    82: { description: "رگبار باران", icon: "showers" },
-    85: { description: "رگبار برف", icon: "snow-showers" },
-    86: { description: "رگبار برف", icon: "snow-showers" },
-    95: { description: "رعد و برق", icon: "thunderstorm" },
-    96: { description: "رعد و برق", icon: "thunderstorm" },
-    99: { description: "رعد و برق", icon: "thunderstorm" }
-};
+    return value;
+}
+
+// Format temperature with the selected unit
+function formatTemperature(value) {
+    return `${Math.round(convertTemperature(value))}°${temperatureUnit === "celsius" ? "C" : "F"}`;
+}
 
 // Generate consistent SVG weather icons
 function getWeatherIcon(type, className = "") {
@@ -350,11 +366,11 @@ function displayCurrentWeather(city, data) {
 
     // Display current temperature
     document.getElementById("current-temperature").textContent =
-        `${current.temperature_2m} °C`;
+        formatTemperature(current.temperature_2m);
 
     // Display apparent temperature
     document.getElementById("apparent-temperature").textContent =
-        `${current.apparent_temperature} °C`;
+        formatTemperature(current.apparent_temperature);
 
     // Display humidity
     document.getElementById("humidity").textContent =
@@ -426,11 +442,11 @@ function displayForecast(daily) {
 
         const maxTemp = document.createElement("span");
         maxTemp.className = "forecast-max";
-        maxTemp.textContent = `${daily.temperature_2m_max[index]}°`;
+        maxTemp.textContent = formatTemperature(daily.temperature_2m_max[index]);
 
         const minTemp = document.createElement("span");
         minTemp.className = "forecast-min";
-        minTemp.textContent = `${daily.temperature_2m_min[index]}°`;
+        minTemp.textContent = formatTemperature(daily.temperature_2m_min[index]);
 
         const precipitation = document.createElement("span");
         precipitation.className = "forecast-precipitation";
@@ -498,3 +514,40 @@ searchForm.addEventListener("submit", async function (event) {
 
     await searchCity(cityName);
 });
+
+// Update temperature unit and refresh displayed weather
+function changeTemperatureUnit(unit) {
+    temperatureUnit = unit;
+
+    localStorage.setItem("temperatureUnit", unit);
+
+    document.getElementById("celsius-button").classList.toggle(
+        "active",
+        unit === "celsius"
+    );
+
+    document.getElementById("fahrenheit-button").classList.toggle(
+        "active",
+        unit === "fahrenheit"
+    );
+
+    if (selectedCity) {
+        const cachedData = getCachedWeather(selectedCity);
+
+        if (cachedData) {
+            displayCurrentWeather(selectedCity, cachedData.data);
+        }
+    }
+}
+
+// Handle temperature unit button clicks
+document.getElementById("celsius-button").addEventListener("click", () => {
+    changeTemperatureUnit("celsius");
+});
+
+document.getElementById("fahrenheit-button").addEventListener("click", () => {
+    changeTemperatureUnit("fahrenheit");
+});
+
+// Restore the saved temperature unit on page load
+changeTemperatureUnit(temperatureUnit);
