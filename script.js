@@ -19,6 +19,10 @@ const WEATHER_CACHE_KEY = "weatherCache";
 // Load the saved temperature unit
 let temperatureUnit = localStorage.getItem("temperatureUnit") || "celsius";
 
+// Define recent cities storage settings
+const RECENT_CITIES_KEY = "recentCities";
+const MAX_RECENT_CITIES = 5;
+
 // Map WMO weather codes to Persian descriptions and SVG icon types
 const weatherConditions = {
     0: { description: "صاف", icon: "sun" },
@@ -84,6 +88,65 @@ function saveCachedWeather(city, data) {
     };
 
     localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
+}
+
+// Retrieve recently searched cities
+function getRecentCities() {
+    return JSON.parse(
+        localStorage.getItem(RECENT_CITIES_KEY) || "[]"
+    );
+}
+
+// Save a city to the recent cities list
+function saveRecentCity(city) {
+    let recentCities = getRecentCities();
+
+    const cityKey = `${city.latitude},${city.longitude}`;
+
+    recentCities = recentCities.filter(
+        item => `${item.latitude},${item.longitude}` !== cityKey
+    );
+
+    recentCities.unshift(city);
+    recentCities = recentCities.slice(0, MAX_RECENT_CITIES);
+
+    localStorage.setItem(
+        RECENT_CITIES_KEY,
+        JSON.stringify(recentCities)
+    );
+
+    displayRecentCities();
+}
+
+// Display recently searched cities
+function displayRecentCities() {
+    const section = document.getElementById("recent-cities-section");
+    const list = document.getElementById("recent-cities-list");
+
+    const recentCities = getRecentCities();
+
+    list.innerHTML = "";
+
+    if (recentCities.length === 0) {
+        section.classList.add("hidden");
+        return;
+    }
+
+    recentCities.forEach(city => {
+        const button = document.createElement("button");
+
+        button.className = "recent-city-button";
+        button.type = "button";
+        button.textContent = `${city.name}${city.country ? `، ${city.country}` : ""}`;
+
+        button.addEventListener("click", () => {
+            selectCity(city);
+        });
+
+        list.appendChild(button);
+    });
+
+    section.classList.remove("hidden");
 }
 
 // Convert Celsius temperature to the selected unit
@@ -297,6 +360,7 @@ async function selectCity(city) {
 
     hideCityResults();
     clearMessage();
+    saveRecentCity(city);
 
     await fetchWeather(city);
 }
@@ -551,3 +615,6 @@ document.getElementById("fahrenheit-button").addEventListener("click", () => {
 
 // Restore the saved temperature unit on page load
 changeTemperatureUnit(temperatureUnit);
+
+// Display saved recent cities on page load
+displayRecentCities();

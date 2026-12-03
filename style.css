@@ -610,3 +610,53 @@ body {
 .unit-button:hover {
     border-color: #2878c7;
 }
+
+/* Style recently searched cities section */
+.recent-cities-section {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Style recent cities heading */
+.recent-cities-title {
+    margin-bottom: 12px;
+    color: #174a83;
+    font-size: 17px;
+}
+
+/* Arrange recent city buttons */
+.recent-cities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Style individual recent city buttons */
+.recent-city-button {
+    padding: 9px 16px;
+    border: 1px solid #d5e2f0;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #174a83;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Add hover effect to recent city buttons */
+.recent-city-button:hover {
+    background: #2878c7;
+    border-color: #2878c7;
+    color: #ffffff;
+}
+
+/* Adjust recent cities section on mobile */
+@media (max-width: 600px) {
+    .recent-cities-list {
+        gap: 8px;
+    }
+
+    .recent-city-button {
+        padding: 8px 13px;
+    }
+}
