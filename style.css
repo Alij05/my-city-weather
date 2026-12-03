@@ -199,6 +199,120 @@ body {
     font-size: 22px;
 }
 
+/* Set the current weather section layout */
+.weather-section {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto 0;
+}
+
+/* Define the main weather card */
+.weather-card {
+    padding: 30px;
+    border-radius: 24px;
+    color: #ffffff;
+    box-shadow: 0 15px 40px rgba(30, 80, 130, 0.15);
+    transition: background 0.3s ease;
+}
+
+/* Define the daytime weather appearance */
+.weather-card.day {
+    background: linear-gradient(135deg, #398bd2, #75b9ed);
+}
+
+/* Define the nighttime weather appearance */
+.weather-card.night {
+    background: linear-gradient(135deg, #172b50, #344d78);
+}
+
+/* Arrange city information and weather icon */
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Style the selected city name */
+.weather-city {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+/* Style the country name */
+.weather-country {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* Style the weather icon */
+.weather-icon {
+    font-size: 65px;
+}
+
+/* Arrange temperature and weather description */
+.temperature-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 25px 0 30px;
+}
+
+/* Style the current temperature */
+.current-temperature {
+    font-size: 65px;
+    font-weight: bold;
+}
+
+/* Style the weather description */
+.weather-description {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Arrange weather details */
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* Style each weather detail */
+.weather-detail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 8px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+}
+
+/* Style detail icons */
+.detail-icon {
+    font-size: 25px;
+}
+
+/* Style detail labels */
+.detail-label {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-bottom: 7px;
+}
+
+/* Style detail values */
+.detail-value {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Style the weather update time */
+.weather-time {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
 /* Responsive styles for screens smaller than 600px */
 @media (max-width: 600px) {
 
@@ -244,5 +358,30 @@ body {
 
     .city-location {
         font-size: 12px;
+    }
+
+    .weather-card {
+        padding: 22px 15px;
+    }
+
+    .weather-city {
+        font-size: 20px;
+    }
+
+    .weather-icon {
+        font-size: 50px;
+    }
+
+    .current-temperature {
+        font-size: 55px;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-detail {
+        justify-content: flex-start;
+        padding: 13px 20px;
     }
 }

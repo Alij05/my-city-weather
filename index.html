@@ -22,6 +22,7 @@
             </p>
         </header>
 
+        <!-- City search section -->
         <section class="search-section">
 
             <form id="search-form" class="search-form">
@@ -44,13 +45,71 @@
         <!-- City search results -->
         <section id="city-results" class="city-results hidden">
 
-            <h2 class="results-title">شهر موردنظر را انتخاب کنید</h2>
+            <h2 class="results-title">
+                شهر موردنظر را انتخاب کنید
+            </h2>
 
             <div id="city-list" class="city-list"></div>
 
         </section>
 
-        <!-- Weather content will be added in the next stages -->
+        <!-- Current weather section -->
+        <section id="weather-section" class="weather-section hidden">
+
+            <div id="current-weather" class="weather-card">
+
+                <div class="weather-header">
+                    <div>
+                        <h2 id="weather-city" class="weather-city"></h2>
+                        <p id="weather-country" class="weather-country"></p>
+                    </div>
+
+                    <div id="weather-icon" class="weather-icon"></div>
+                </div>
+
+                <div class="temperature-container">
+                    <span id="current-temperature" class="current-temperature">
+                        --°
+                    </span>
+
+                    <span id="weather-description" class="weather-description">
+                        نامشخص
+                    </span>
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">🌡️</span>
+                        <div>
+                            <p class="detail-label">دمای احساسی</p>
+                            <p id="apparent-temperature" class="detail-value">--°</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">💧</span>
+                        <div>
+                            <p class="detail-label">رطوبت</p>
+                            <p id="humidity" class="detail-value">--%</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">💨</span>
+                        <div>
+                            <p class="detail-label">سرعت باد</p>
+                            <p id="wind-speed" class="detail-value">--</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="weather-time" class="weather-time"></p>
+
+            </div>
+
+        </section>
 
     </main>
 
